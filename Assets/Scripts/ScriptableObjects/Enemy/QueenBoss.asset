@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 779aa4a0e1553d64ca053a2f5b82795b, type: 3}
+  m_Name: QueenBoss
+  m_EditorClassIdentifier: Assembly-CSharp::BossConfig
+  Sprite: {fileID: 716663413024404623, guid: 7fec2620038c66b469a696d411c4c21d, type: 3}
+  BaseSpeed: 3
+  MaxHP: 50
+  DashableDirection:
+  - {x: 1, y: 0}
+  - {x: -1, y: 0}
+  - {x: 0, y: 1}
+  - {x: 0, y: -1}
+  - {x: 1, y: 1}
+  - {x: 1, y: -1}
+  - {x: -1, y: -1}
+  - {x: -1, y: 1}
+  DashStrength: 30
+  DashTime: 2
+  DashCd: 4

@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f319bed416142c34b92f70adb7f80298, type: 3}
+  m_Name: PowerUpPool
+  m_EditorClassIdentifier: Assembly-CSharp::PoolConfig
+  poolType: 5
+  prefab: {fileID: 6672248701830416806, guid: d43b6c1dc2d83bc4db8851ee240f55fe, type: 3}
+  defaultCapacity: 20
+  maxSize: 40

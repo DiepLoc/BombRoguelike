@@ -1,0 +1,169 @@
+
+using System.Collections;
+using UnityEngine;
+using static WaveManager;
+
+public class WaveManager : MonoBehaviour
+{
+    public enum WaveStates
+    {
+        Spawning,
+        InProgress,
+        Completed,
+    }
+
+    [SerializeField] private Vector2 spawnRangeX;
+    [SerializeField] private Vector2 spawnRangeY;
+
+    [SerializeField] private WaveConfig[] waveConfigs;
+
+    [SerializeField] private int currentWaveIndex = 0;
+    private int aliveMinionCount = 0;
+    private int aliveBossCount = 0;
+    [SerializeField] private WaveStates waveState;
+
+    public WaveStates WaveState => waveState;
+
+    private int activeSpawnCoroutines = 0;
+
+    public void StartWave1()
+    {
+        StartCoroutine(StartWave(currentWaveIndex));
+    }
+
+    public bool NextWave()
+    {
+        if (waveState != WaveStates.Completed) return false;
+
+        if (currentWaveIndex >= waveConfigs.Length - 1)
+        {
+            return false;
+        }
+
+        currentWaveIndex++;
+        StartCoroutine(StartWave(currentWaveIndex));
+        return true;
+    }
+
+    IEnumerator StartWave(int index)
+    {
+        var wave = waveConfigs[index];
+
+        waveState = WaveStates.Spawning;
+
+        foreach (var item in wave.minionEntries)
+        {
+            StartCoroutine(StartMinionEntry(item, wave.maxMinions));
+        }
+        foreach (var item in wave.bossEntries)
+        {
+            StartCoroutine(StartBossEntry(item, wave.maxBosses));
+        }
+
+        yield return new WaitUntil(
+            () => activeSpawnCoroutines == 0
+        );
+
+        waveState = WaveStates.InProgress;
+
+        while (aliveMinionCount > 0 || aliveBossCount > 0)
+        {
+            yield return null;
+        }
+
+        waveState = WaveStates.Completed;
+
+        yield return new WaitForSeconds(3);
+
+        NextWave();
+    }
+
+    IEnumerator StartMinionEntry(SpawnMinionEntry entry, int maxCount)
+    {
+        activeSpawnCoroutines++;
+
+        for (int i = 0; i < entry.quantity; i++)
+        {
+            if (aliveMinionCount >= maxCount)
+            {
+                i--;
+            }
+            else
+            {
+                var enemy = PoolManager.Instance.Get(entry.poolType, GetRandomPos());
+
+
+                aliveMinionCount++;
+            }
+
+            yield return new WaitForSeconds(entry.spawnInterval);
+        }
+
+        activeSpawnCoroutines--;
+    }
+
+
+    IEnumerator StartBossEntry(SpawnBossEntry entry, int maxCount)
+    {
+        activeSpawnCoroutines++;
+
+        for (int i = 0; i < entry.quantity; i++)
+        {
+            if (aliveBossCount >= maxCount)
+            {
+                i--;
+            }
+            else
+            {
+                var obj = PoolManager.Instance.Get(entry.poolType, GetRandomPos());
+
+                var randomBossConfig = entry.bossConfigs[Random.Range(0, entry.bossConfigs.Length)];
+                obj.GetComponent<BossAI>().Init(randomBossConfig);
+
+                aliveBossCount++;
+            }
+
+            yield return new WaitForSeconds(entry.spawnInterval);
+        }
+        activeSpawnCoroutines--;
+    }
+
+
+    private void OnEnable()
+    {
+        EventManager.OnGameplayStart += StartWave1;
+        EventManager.OnCharDie += HandleEnemyDied;
+    }
+
+    private void OnDisable()
+    {
+        EventManager.OnGameplayStart -= StartWave1;
+        EventManager.OnCharDie -= HandleEnemyDied;
+    }
+
+    private void HandleEnemyDied(Health health)
+    {
+        if (health.CompareTag("Enemy"))
+        {
+            if (health.GetComponent<BossAI>() != null)
+            {
+                aliveBossCount--;
+            }
+            else if (health.GetComponent<SimpleEnemyAI>() != null)
+            {
+                aliveMinionCount--;
+            }
+            else
+            {
+                Debug.LogError("unexpected code reached");
+            }
+        }
+    }
+
+    private Vector2 GetRandomPos()
+    {
+        var x = Random.Range(spawnRangeX.x, spawnRangeX.y);
+        var y = Random.Range(spawnRangeY.x, spawnRangeY.y);
+        return new Vector2(x, y);
+    }
+}

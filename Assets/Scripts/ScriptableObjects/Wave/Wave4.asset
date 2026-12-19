@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 19ffd19942f4e3e4fb15149e246b0da9, type: 3}
+  m_Name: Wave4
+  m_EditorClassIdentifier: Assembly-CSharp::WaveConfig
+  minionEntries:
+  - poolType: 3
+    quantity: 20
+    spawnInterval: 2
+  maxMinions: 5
+  bossEntries:
+  - poolType: 4
+    bossConfigs:
+    - {fileID: 11400000, guid: b26024450d5617a479fe4bdcd9793c03, type: 2}
+    quantity: 3
+    spawnInterval: 0.1
+  maxBosses: 3
