@@ -16,5 +16,7 @@ MonoBehaviour:
   DashSpeed: 0
   BombNum: 0
   BombRadius: 1
+  PickUpText: Fire+
+  PickUpTextColor: {r: 1, g: 0.19339621, b: 0.19339621, a: 1}
   Sprite: {fileID: -606490564, guid: 2b8012302f018e34b9140850278a6bac, type: 3}
   Color: {r: 1, g: 1, b: 1, a: 1}

@@ -5,7 +5,7 @@ using UnityEngine;
 
 public class CameraFollow : MonoBehaviour
 {
-    private List<Player> players => GameManager.Instance.players;
+    private List<Player> players => GameManager.Instance.currentPlayers;
     [SerializeField] private float smoothTime = 0.2f;
 
     [SerializeField] private float smoothLerpRate;

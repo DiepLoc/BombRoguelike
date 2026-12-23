@@ -173,7 +173,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Bomb
   ExplodeDelay: 2
   ChainExplodeDelay: 0
-  Range: 5
+  Range: 2
   curve:
     serializedVersion: 2
     m_Curve:

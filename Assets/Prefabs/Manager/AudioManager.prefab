@@ -57,6 +57,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: c0d564ff9a49bb441afde9fb653bcbbe, type: 2}
   menuMusic: {fileID: 11400000, guid: e274b066d91049d4abe15720e25e8e07, type: 2}
   gameplayMusic: {fileID: 11400000, guid: b38b34ad217631a4cadc2867e6a72a9d, type: 2}
+  gameOverMusic: {fileID: 11400000, guid: 8b0ed0843a5e31149a714e4f63db8ef5, type: 2}
 --- !u!1 &5096504741346377318
 GameObject:
   m_ObjectHideFlags: 0

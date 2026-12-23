@@ -30,11 +30,11 @@ public class PowerUpSpawner : MonoBehaviour
 
     private void OnEnable()
     {
-        EventManager.OnCharDie += HandleObjectDie;
+        EventManager.OnCharDied += HandleObjectDie;
     }
 
     private void OnDisable()
     {
-        EventManager.OnCharDie -= HandleObjectDie;
+        EventManager.OnCharDied -= HandleObjectDie;
     }
 }

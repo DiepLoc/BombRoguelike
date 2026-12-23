@@ -3,10 +3,21 @@ using UnityEngine;
 
 public static class EventManager
 {
-    public static event Action<Health> OnCharDie;
-    public static void RaiseCharDie(Health health)
+    public static event Action<Player> OnPlayerJoined;
+    public static void RaisePlayerJoined(Player player)
     {
-        OnCharDie?.Invoke(health);
+        OnPlayerJoined?.Invoke(player);
+    }
+    public static event Action<Health> OnCharDied;
+    public static void RaiseCharDied(Health health)
+    {
+        OnCharDied?.Invoke(health);
+    }
+
+    public static event Action<Health> OnStartDying;
+    public static void RaiseStartDying(Health health)
+    {
+        OnStartDying?.Invoke(health);
     }
 
     public static event Action<Health> OnCharTakeDmg;
@@ -50,5 +61,11 @@ public static class EventManager
     public static void RaiseDash(Movement movement)
     {
         OnDash?.Invoke(movement);
+    }
+
+    public static event Action OnLastPlayerDying;
+    public static void RaiseLastPlayerDying()
+    {
+        OnLastPlayerDying?.Invoke();
     }
 }

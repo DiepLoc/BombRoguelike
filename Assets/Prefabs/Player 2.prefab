@@ -12,10 +12,6 @@ PrefabInstance:
       propertyPath: m_Name
       value: Player 2
       objectReference: {fileID: 0}
-    - target: {fileID: 6578058085968593592, guid: c970ae46d78a80d48a122569921e71b9, type: 3}
-      propertyPath: m_DefaultControlScheme
-      value: 
-      objectReference: {fileID: 0}
     - target: {fileID: 7674556738442021545, guid: c970ae46d78a80d48a122569921e71b9, type: 3}
       propertyPath: m_LocalPosition.x
       value: 0

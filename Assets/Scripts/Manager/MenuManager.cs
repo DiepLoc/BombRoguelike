@@ -44,7 +44,7 @@ public class MenuManager : MonoBehaviour
 
     public void OnPlay()
     {
-        SceneManager.LoadSceneAsync("Gameplay", LoadSceneMode.Single);
+        TransitionManager.Instance.LoadSceneWithTransition("Gameplay");
     }
 
     public void OnQuit()

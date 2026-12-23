@@ -22,6 +22,11 @@ public class Utils
         return list[randomIndex];
     }
 
+    public static void DebugCheckNull(Object obj, string prefix)
+    {
+        Debug.Log(prefix + (obj == null));
+    }
+
     public static IEnumerator ScaleOverTime(
         Vector3 startScale,
         Vector3 endScale,

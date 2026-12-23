@@ -18,6 +18,7 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioData[] sfxData;
     [SerializeField] private AudioData menuMusic;
     [SerializeField] private AudioData gameplayMusic;
+    [SerializeField] private AudioData gameOverMusic;
 
     private Dictionary<AudioTypes, AudioData> sfxMapping;
 
@@ -26,6 +27,7 @@ public class AudioManager : MonoBehaviour
     private Action<Health> hurtHandler;
     private Action<Bomb> explodeHandler;
     private Action<Player, PowerUp> powerUpHandler;
+    private Action gameOverHandler;
 
     private void Awake()
     {
@@ -59,6 +61,7 @@ public class AudioManager : MonoBehaviour
         hurtHandler = _ => PlaySFXByType(AudioTypes.Hurt);
         explodeHandler = _ => PlaySFXByType(AudioTypes.Explosion);
         powerUpHandler = (_, _) => PlaySFXByType(AudioTypes.PowerUp);
+        gameOverHandler = () => PlayMusic(gameOverMusic);
     }
 
     private void OnEnable()
@@ -70,6 +73,8 @@ public class AudioManager : MonoBehaviour
         EventManager.OnCharTakeDmg += hurtHandler;
         EventManager.OnBombExploded += explodeHandler;
         EventManager.OnPickPowerUp += powerUpHandler;
+
+        EventManager.OnLastPlayerDying += gameOverHandler;
     }
 
     private void OnDisable()
@@ -81,7 +86,10 @@ public class AudioManager : MonoBehaviour
         EventManager.OnCharTakeDmg -= hurtHandler;
         EventManager.OnBombExploded -= explodeHandler;
         EventManager.OnPickPowerUp -= powerUpHandler;
+
+        EventManager.OnLastPlayerDying -= gameOverHandler;
     }
+
 
     private void HandleSceneLoaded(Scene scene, LoadSceneMode mode)
     {

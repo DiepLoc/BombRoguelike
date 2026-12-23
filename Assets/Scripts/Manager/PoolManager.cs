@@ -4,17 +4,24 @@ using System.Collections.Generic;
 using UnityEditor;
 using UnityEngine;
 
+[DefaultExecutionOrder(-100)]
 public class PoolManager : MonoBehaviour
 {
     public enum PoolTypes
     {
-        None,
-        Bomb,
-        Explosion,
-        Minion,
-        Boss,
-        PowerUp,
-        AudioSource,
+        None = 0,
+        Bomb = 1,
+        Explosion = 2,
+        Minion = 3,
+        Boss = 4,
+        PowerUp = 5,
+        AudioSource = 6,
+        ParticleObjDied = 7,
+        ParticleHit = 8,
+        ParticleMove = 9,
+        ParticlePowerUp = 10,
+        Warning = 11,
+        SimpleFloatingText = 12,
     }
 
     [SerializeField]
@@ -22,7 +29,7 @@ public class PoolManager : MonoBehaviour
 
     Dictionary<PoolTypes, GenericPool2> pools;
 
-    public static PoolManager Instance;
+    public static PoolManager Instance { get; private set; }
 
 
     private void Awake()
@@ -36,8 +43,6 @@ public class PoolManager : MonoBehaviour
         //DontDestroyOnLoad(gameObject);
 
         SetupPools();
-
-        Debug.Log("awake pooling");
     }
 
     private void SetupPools()
@@ -81,6 +86,5 @@ public class PoolManager : MonoBehaviour
         {
             Instance = null;
         }
-        Debug.Log("destroy pooling");
     }
 }

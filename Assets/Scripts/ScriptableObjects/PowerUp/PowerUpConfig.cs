@@ -7,6 +7,8 @@ public class PowerUpConfig : ScriptableObject
     public int DashSpeed;
     public int BombNum;
     public int BombRadius;
+    public string PickUpText;
+    public Color PickUpTextColor;
     public Sprite Sprite;
 
     public Color Color;

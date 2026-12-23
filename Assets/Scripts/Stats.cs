@@ -4,13 +4,20 @@ using UnityEngine;
 public class Stats : MonoBehaviour
 {
 
-    public int Speed { get; private set; }
-    public int DashSpeed { get; private set; }
-    public int BombNum { get; private set; }
-    public int BombRadius { get; private set; }
+    public StatsData statsData { get; private set; } = new();
 
-    public void OnSpeedUp(int val) => Speed += val;
-    public void OnDashUp(int val) => DashSpeed += val;
-    public void OnBombNumUp(int val) => BombNum += val;
-    public void OnBombRadiusUp(int val) => BombRadius += val;
+    public int Speed => statsData.Speed;
+    public int DashSpeed => statsData.DashSpeed;
+    public int BombNum => statsData.BombNum;
+    public int BombRadius => statsData.BombRadius;
+
+    public void OnSpeedUp(int val) => statsData.Speed += val;
+    public void OnDashUp(int val) => statsData.DashSpeed += val;
+    public void OnBombNumUp(int val) => statsData.BombNum += val;
+    public void OnBombRadiusUp(int val) => statsData.BombRadius += val;
+
+    public void SetData(StatsData data)
+    {
+        statsData = data;
+    }
 }

@@ -80,7 +80,6 @@ public class Bomb : MonoBehaviour
 
     public void OnChainExplode()
     {
-        Debug.Log("explode bomb");
         if (coroutine != null)
             StopCoroutine(coroutine);
         coroutine = StartCoroutine(StartExplode(ChainExplodeDelay));

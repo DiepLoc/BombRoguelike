@@ -8,6 +8,8 @@ public class PowerUp : MonoBehaviour
 
     private SpriteRenderer spriteRender;
     private Rigidbody2D rb;
+
+    public PowerUpConfig Config => config;
     private void Awake()
     {
         spriteRender = GetComponent<SpriteRenderer>();

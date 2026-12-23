@@ -1,0 +1,18 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f319bed416142c34b92f70adb7f80298, type: 3}
+  m_Name: ParticleHitPool
+  m_EditorClassIdentifier: Assembly-CSharp::PoolConfig
+  poolType: 8
+  prefab: {fileID: 5977755249803852629, guid: 0c450c1d20a224e41836382b476cbb2f, type: 3}
+  defaultCapacity: 5
+  maxSize: 10

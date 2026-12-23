@@ -70,7 +70,6 @@ public class Health : MonoBehaviour
     public void OnTakeDamage(int dmg, Vector2 dmgPos, float kbForce)
     {
         if (!canTakeDmg || lifeState != LifeStates.Alive) return;
-        Debug.Log("take dmg");
 
         health -= dmg;
         health = Mathf.Max(health, 0);
@@ -101,6 +100,8 @@ public class Health : MonoBehaviour
         {
             collider.enabled = false;
         }
+
+        EventManager.RaiseStartDying(this);
         healthUI.SetActive(false);
 
         yield return new WaitForSeconds(2f);
@@ -114,7 +115,7 @@ public class Health : MonoBehaviour
 
         lifeState = LifeStates.Dead;
 
-        EventManager.RaiseCharDie(this);
+        EventManager.RaiseCharDied(this);
 
         animator.Rebind();
 

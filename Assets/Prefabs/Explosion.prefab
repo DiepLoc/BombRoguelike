@@ -156,7 +156,7 @@ MonoBehaviour:
   growDuration: 0.15
   shrinkDuration: 0.15
   kbForce: 5
-  dmg: 5
+  dmg: 2
 --- !u!58 &4413502385653206653
 CircleCollider2D:
   m_ObjectHideFlags: 0

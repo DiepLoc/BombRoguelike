@@ -6,11 +6,11 @@ public class GameOver : MonoBehaviour
 {
     public void OnMenu()
     {
-        SceneManager.LoadSceneAsync("Menu");
+        TransitionManager.Instance.LoadSceneWithTransition("Menu");
     }
 
     public void OnReplay()
     {
-        SceneManager.LoadSceneAsync("Gameplay");
+        TransitionManager.Instance.LoadSceneWithTransition("Gameplay");
     }
 }

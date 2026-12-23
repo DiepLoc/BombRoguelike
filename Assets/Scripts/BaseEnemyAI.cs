@@ -5,7 +5,7 @@ using UnityEngine;
 
 public abstract class BaseEnemyAI : MonoBehaviour
 {
-    protected List<Player> players => GameManager.Instance.players;
+    protected List<Player> players => GameManager.Instance.currentPlayers;
 
     [SerializeField] protected Movement movement;
 

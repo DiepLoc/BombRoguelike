@@ -115,7 +115,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 2b9f86e15eae891498df3bed212bddef
+      spriteID: 994337ba15d48da4e847f01a39f7ef17
       internalID: -4739412847751887214
       vertices: []
       indices: 
@@ -137,7 +137,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: af13e9e429cbded4d90c6a5d4d420e9e
+      spriteID: 0cadfcb28f9650d428481b29df20fc26
       internalID: -2022992089
       vertices: []
       indices: 
@@ -159,7 +159,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: 256ee358328c8884db73c32f5c155762
+      spriteID: c8319bf8ba4dbb34284fd79db6919144
       internalID: -2087688851
       vertices: []
       indices: 
@@ -181,7 +181,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: f01536513c10e3547a1b2fdbba59dc0f
+      spriteID: 7e9b794a4e5de244680866d4272574f4
       internalID: -1349132336
       vertices: []
       indices: 
@@ -203,7 +203,7 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: afd4525e0c1f64d41a4aae9a3de7fe27
+      spriteID: c6ad1fa00d72d5e4f958a94761a00590
       internalID: -606490564
       vertices: []
       indices: 
@@ -225,8 +225,30 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: 0
       bones: []
-      spriteID: a6038a5f1c0b68742b8f578241d0b03f
+      spriteID: c526801b4450a874b967fac859a96f8b
       internalID: -1645399963
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: common_6
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 0
+        width: 16
+        height: 16
+      alignment: 0
+      pivot: {x: 0.5, y: 0.5}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: f49772825b7b8694f8f7e3dc8ca0054f
+      internalID: 142841141
       vertices: []
       indices: 
       edges: []
@@ -255,6 +277,7 @@ TextureImporter:
       common_3: -1349132336
       common_4: -606490564
       common_5: -1645399963
+      common_6: 142841141
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

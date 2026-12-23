@@ -1,6 +1,8 @@
 
+using System;
 using System.Collections;
 using UnityEngine;
+using static UnityEngine.EventSystems.EventTrigger;
 using static WaveManager;
 
 public class WaveManager : MonoBehaviour
@@ -14,6 +16,7 @@ public class WaveManager : MonoBehaviour
 
     [SerializeField] private Vector2 spawnRangeX;
     [SerializeField] private Vector2 spawnRangeY;
+    [SerializeField] private float startWaveDelay;
 
     [SerializeField] private WaveConfig[] waveConfigs;
 
@@ -50,6 +53,8 @@ public class WaveManager : MonoBehaviour
         var wave = waveConfigs[index];
 
         waveState = WaveStates.Spawning;
+
+        yield return new WaitForSeconds(startWaveDelay);
 
         foreach (var item in wave.minionEntries)
         {
@@ -90,8 +95,12 @@ public class WaveManager : MonoBehaviour
             }
             else
             {
-                var enemy = PoolManager.Instance.Get(entry.poolType, GetRandomPos());
+                Action<Warning> spawnCb = w =>
+                {
+                    var obj = PoolManager.Instance.Get(entry.poolType, w.transform.position);
+                };
 
+                SpawnEnemy(spawnCb, GetRandomPos());
 
                 aliveMinionCount++;
             }
@@ -115,10 +124,15 @@ public class WaveManager : MonoBehaviour
             }
             else
             {
-                var obj = PoolManager.Instance.Get(entry.poolType, GetRandomPos());
+                Action<Warning> spawnCb = w =>
+                {
+                    var obj = PoolManager.Instance.Get(entry.poolType, w.transform.position);
 
-                var randomBossConfig = entry.bossConfigs[Random.Range(0, entry.bossConfigs.Length)];
-                obj.GetComponent<BossAI>().Init(randomBossConfig);
+                    var randomBossConfig = entry.bossConfigs[UnityEngine.Random.Range(0, entry.bossConfigs.Length)];
+                    obj.GetComponent<BossAI>().Init(randomBossConfig);
+                };
+
+                SpawnEnemy(spawnCb, GetRandomPos());
 
                 aliveBossCount++;
             }
@@ -128,17 +142,32 @@ public class WaveManager : MonoBehaviour
         activeSpawnCoroutines--;
     }
 
+    private void SpawnEnemy(Action<Warning> spawnCb, Vector2 position)
+    {
+        var warningObj = PoolManager.Instance.Get(PoolManager.PoolTypes.Warning, position);
+
+        var warning = warningObj.GetComponent<Warning>();
+
+        warning.OnDone += w =>
+        {
+            spawnCb?.Invoke(w);
+            PoolManager.Instance.Release(PoolManager.PoolTypes.Warning, w.gameObject);
+        };
+
+        warning.Play(2);
+    }
+
 
     private void OnEnable()
     {
         EventManager.OnGameplayStart += StartWave1;
-        EventManager.OnCharDie += HandleEnemyDied;
+        EventManager.OnCharDied += HandleEnemyDied;
     }
 
     private void OnDisable()
     {
         EventManager.OnGameplayStart -= StartWave1;
-        EventManager.OnCharDie -= HandleEnemyDied;
+        EventManager.OnCharDied -= HandleEnemyDied;
     }
 
     private void HandleEnemyDied(Health health)
@@ -162,8 +191,8 @@ public class WaveManager : MonoBehaviour
 
     private Vector2 GetRandomPos()
     {
-        var x = Random.Range(spawnRangeX.x, spawnRangeX.y);
-        var y = Random.Range(spawnRangeY.x, spawnRangeY.y);
+        var x = UnityEngine.Random.Range(spawnRangeX.x, spawnRangeX.y);
+        var y = UnityEngine.Random.Range(spawnRangeY.x, spawnRangeY.y);
         return new Vector2(x, y);
     }
 }

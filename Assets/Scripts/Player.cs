@@ -1,5 +1,6 @@
 using System.Collections;
 using Unity.VectorGraphics;
+using Unity.VisualScripting.Antlr3.Runtime.Misc;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
@@ -11,24 +12,39 @@ public class Player : MonoBehaviour
     private int bombNum => 1 + stats.BombNum;
     private int currentBombCount = 0;
 
+    private int playerIndex;
+
+    public int PlayerIndex => playerIndex;
 
     [SerializeField] private Movement movement;
+    [SerializeField] private Health health;
 
 
     private void Awake()
     {
         collid = GetComponent<Collider2D>();
         stats = GetComponent<Stats>();
+        health = GetComponent<Health>();
     }
 
     private void OnEnable()
     {
         EventManager.OnBombExploded += HandleBombExploded;
+
+        EventManager.RaisePlayerJoined(this);
     }
 
     private void OnDisable()
     {
         EventManager.OnBombExploded -= HandleBombExploded;
+    }
+
+    public void Init(int pIndex, StatsData statsData)
+    {
+        if (stats == null) stats = GetComponent<Stats>();
+
+        stats.SetData(statsData);
+        playerIndex = pIndex;
     }
 
     public void OnMove(InputAction.CallbackContext context)
@@ -39,7 +55,7 @@ public class Player : MonoBehaviour
 
     public void OnAttack(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && health.IsAlive)
         {
             if (currentBombCount >= bombNum) return;
 
@@ -65,7 +81,7 @@ public class Player : MonoBehaviour
 
     public void OnJump(InputAction.CallbackContext context)
     {
-        if (context.performed)
+        if (context.performed && health.IsAlive)
         {
             movement.OnDash();
         }

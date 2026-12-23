@@ -31,8 +31,6 @@ public class BossAI : BaseEnemyAI
     {
         health.Init(BossConfig.MaxHP);
         movement.Init(BossConfig.BaseSpeed, BossConfig.DashStrength, BossConfig.DashTime, BossConfig.DashCd);
-        Debug.Log($" sp {spriteRenderer == null}");
-        Debug.Log($" bc {BossConfig == null}");
         spriteRenderer.sprite = BossConfig.Sprite;
     }
 
@@ -51,7 +49,6 @@ public class BossAI : BaseEnemyAI
             || !movement.Dashable
             || AvailableDashDirections.Length == 0)
             return false;
-        Debug.Log("dashing");
 
         var direction = BestDashDirection(p.transform.position, transform.position);
         movement.OnDash(direction);
